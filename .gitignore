@@ -1,0 +1,23 @@
+# Allowlist: ignore everything, then add back only source files.
+# keys/, evil-keys/, secrets/, artifacts/ and build dirs must never be committed.
+/*
+!/.gitignore
+!/README.md
+!/mkkeys.sh
+!/run.sh
+!/build.sh
+!/checks.sh
+!/check2.sh
+!/info.sh
+!/v2.sh
+!/evilq.sh
+!/qemu-build.sh
+!/qemu_vm.py
+!/phase1.py
+!/phase2.py
+!/phase2.out
+!/qemu-serial.log
+!/set-secrets.sh
+!/rebuild-access.sh
+!/meta-victor/
+!/meta-victor-qemu/
