@@ -1,0 +1,38 @@
+== boot 1: rootfs.0 (A) | BOOT_ORDER=A B BOOT_A_LEFT=3 BOOT_B_LEFT=3
+== 1. evil bundle (signed by untrusted CA)
+['idle', 'Installing `/mnt/b/evil-qemu.raucb` failed', 'rc=1']
+   after: BOOT_ORDER=A B BOOT_A_LEFT=3 BOOT_B_LEFT=3
+== 2. good update A->B
+   install took 13s; ['100% Installing done.', 'idle', 'Installing `/mnt/b/update-bundle-qemuarm64.raucb` succeeded', 'rc=0']
+   after install: BOOT_ORDER=B A BOOT_A_LEFT=3 BOOT_B_LEFT=3
+   rebooted in 23s -> booted from rootfs.1 (B) | BOOT_ORDER=B A BOOT_A_LEFT=3 BOOT_B_LEFT=3
+   after mark-good: BOOT_ORDER=B A BOOT_A_LEFT=3 BOOT_B_LEFT=3
+== 3. bad bundle -> rollback
+    ['idle', 'Installing `/mnt/b/bad-bundle-qemuarm64.raucb` succeeded', 'rc=0'] | BOOT_ORDER=A B BOOT_A_LEFT=3 BOOT_B_LEFT=3
+   U-Boot picked slot A at +4s
+   panic #1 at +6s
+   U-Boot picked slot A at +14s
+   panic #2 at +16s
+   U-Boot picked slot A at +23s
+   panic #3 at +25s
+   U-Boot picked slot B at +33s
+   login prompt after 48s total; slot picks=['A', 'A', 'A', 'B']; panics=3
+   booted from rootfs.1 (B) | BOOT_ORDER=A B BOOT_A_LEFT=0 BOOT_B_LEFT=3
+=== System Info ===
+Compatible:  qemuarm demo
+Variant:     
+Booted from: rootfs.1 (B)
+
+=== Bootloader ===
+Activated: rootfs.1 (B)
+
+=== Slot States ===
+x [rootfs.1] (/dev/vda3, ext4, booted)
+      bootname: B
+      mounted: /
+      boot status: good
+
+o [rootfs.0] (/dev/vda2, ext4, inactive)
+      bootname: A
+      boot status: bad
+DONE
