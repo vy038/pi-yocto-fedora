@@ -14,7 +14,7 @@ do_install() {
     chmod 0600 ${D}${sysconfdir}/wpa_supplicant/wpa_supplicant-wlan0.conf
 
     install -d ${D}${sysconfdir}/systemd/network
-    printf '[Match]\nName=wlan0\n\n[Network]\nDHCP=yes\n' > ${D}${sysconfdir}/systemd/network/25-wlan.network
+    printf '[Match]\nName=wlan0\n\n[Network]\nDHCP=yes\n\n[DHCPv4]\nClientIdentifier=mac\n' > ${D}${sysconfdir}/systemd/network/25-wlan.network
 
     install -d ${D}${sysconfdir}/systemd/system/multi-user.target.wants
     ln -sf ${systemd_system_unitdir}/wpa_supplicant@.service \
