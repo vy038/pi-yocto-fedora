@@ -20,7 +20,20 @@ From [`phase2.out`](phase2.out), serial log in [`qemu-serial.log`](qemu-serial.l
 
 Host-side checks on the Pi artifacts: signature verifies with the dev CA; a re-signed bundle from another CA and a tampered bundle are both rejected; the image carries the right CA, slot config, `panic=5` and boot counters.
 
-**Not verified on hardware yet:** Pi firmware/U-Boot boot chain, U-Boot env on the FAT partition, real rollback time.
+## Results (Raspberry Pi 4, real hardware)
+Flashed to an SD card, joined WiFi on its own, driven over SSH (root, key or password). Same three tests as QEMU:
+
+| Test | Result |
+|---|---|
+| Bundle signed by an untrusted CA | `rauc install` fails: `unable to get local issuer certificate` ([screenshot](docs/pi-evil-bundle-rejected.png)) |
+| Good update (v2, hostname `pi-v2`) | installs into the inactive slot, reboots into it ([install](docs/pi-good-update-installed.png)) |
+| Bundle whose `/sbin/init` exits | installed into slot A, Pi came back on its own as `pi-v2` on slot B with `BOOT_A_LEFT=0`, A marked `bad`, B `good` ([env](docs/pi-bad-bundle-rollback.png), [slot status](docs/pi-slot-status-after-rollback.png)) |
+
+So the Pi firmware, U-Boot boot script, boot counters and `rauc-mark-good` all work on the board, not only in the emulator.
+
+Not measured on hardware: rollback time (no serial log during the panics; QEMU gives 48 s) and power loss mid-install.
+
+Known quirk: each slot has its own `/etc/machine-id`, so after a slot swap the Pi asked for a new DHCP lease and came up on a different address ([screenshot](docs/pi-slot-swap-new-dhcp-address.png)). Fixed by making the DHCP client identify by MAC instead.
 
 ## Layout
 | Path | What |
