@@ -31,7 +31,9 @@ Flashed to an SD card, joined WiFi on its own, driven over SSH (root, key or pas
 
 So the Pi firmware, U-Boot boot script, boot counters and `rauc-mark-good` all work on the board, not only in the emulator.
 
-Not measured on hardware: rollback time (no serial log during the panics; QEMU gives 48 s) and power loss mid-install.
+Rollback time on the Pi: 127 s from the end of `rauc install` to SSH answering again, measured with `date` before and after ([screenshot](docs/pi-rollback-timing.png)). That covers the reboot, 3 panics, fallback and the WiFi rejoin, so it is an upper bound (QEMU: 48 s, no WiFi). Tested in both directions (A to B and B to A).
+
+Not measured on hardware: power loss mid-install, and the panics themselves (no serial log during the boot attempts).
 
 Known quirk: each slot has its own `/etc/machine-id`, so after a slot swap the Pi asked for a new DHCP lease and came up on a different address ([screenshot](docs/pi-slot-swap-new-dhcp-address.png)). Fixed by making the DHCP client identify by MAC instead.
 
