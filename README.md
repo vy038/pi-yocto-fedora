@@ -2,6 +2,8 @@
 
 A Yocto 6.0 (Wrynose) image for the Raspberry Pi 4 with A/B root filesystems, signed RAUC update bundles and U-Boot boot counting with automatic rollback. The same flow is rehearsed end to end in QEMU (qemuarm64) with an automated test.
 
+Repo name: Raspberry **Pi** target, **Yocto** build, built from a **Fedora** 44 host inside a container.
+
 Base integration (Pi slot config, partition layout, U-Boot boot script) comes from [meta-rauc-community](https://github.com/rauc/meta-rauc-community). This repo adds the signing setup, a deliberately broken image and bundle for rollback testing, the QEMU harness, the `panic=5` fix for the QEMU boot script, and WiFi/SSH access for a headless board.
 
 ## How it works
